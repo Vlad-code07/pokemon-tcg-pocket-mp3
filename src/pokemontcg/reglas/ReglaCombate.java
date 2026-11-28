@@ -50,21 +50,6 @@ public class ReglaCombate {
 
         int danioFinal = ataque.getDanioBase();
 
-        // Descontar las energías utilizadas en el ataque
-        for (int i = 0; i < ataque.getCostoEnergia(); i++) {
-
-            String tipoEnergia = ataque.getTipoEnergia();
-
-            if (tipoEnergia.equalsIgnoreCase("Incoloro")) {
-                // Los ataques incoloros pueden utilizar cualquier energía
-                String energiaDisponible = pkAtacante.getEnergiasAdjuntas().get(0);
-                pkAtacante.descartarEnergia(energiaDisponible);
-
-            } else {
-                // Los demás ataques consumen energías de su propio tipo
-                pkAtacante.descartarEnergia(tipoEnergia);
-            }
-        }
         if (esDebil(pkAtacante.getTipo(), defensor.getTipo())) {
             danioFinal += 20;
             registrarEvento.accept("¡Debilidad! Se agregan 20 puntos de daño.");
