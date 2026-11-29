@@ -15,7 +15,6 @@ import pokemontcg.cartas.PokemonEvolucion;
 import pokemontcg.reglas.ReglaEvolucion;
 import pokemontcg.cartas.Entrenador;
 import pokemontcg.cartas.Soporte;
-import pokemontcg.cartas.Objeto;
 
 public class TableroJuego extends JFrame {
 
@@ -52,9 +51,6 @@ public class TableroJuego extends JFrame {
     private Jugador jugadorActual;
     private Jugador rival;
     private int numeroTurno = 1;
-    private int ultimoTurnoConSoporte = -1;
-    private boolean energiaAdjuntadaEsteTurno = false;
-    private Objeto turboVelocidadUsada = null;
 
     public TableroJuego(Jugador jugador1, Jugador jugador2) {
         configurarVentana();
@@ -247,7 +243,7 @@ public class TableroJuego extends JFrame {
     }
 
     private void adjuntarEnergiaAlActivo() {
-        if (energiaAdjuntadaEsteTurno) {
+        if (jugadorActual.isEnergiaAdjuntadaEsteTurno()) {
             JOptionPane.showMessageDialog(
                     this,
                     "Ya adjuntaste una energía durante este turno.",
@@ -312,7 +308,7 @@ public class TableroJuego extends JFrame {
 
         objetivo.adjuntarEnergia(objetivo.getTipo());
         jugadorActual.gastarEnergiaZona();
-        energiaAdjuntadaEsteTurno = true;
+        jugadorActual.setEnergiaAdjuntadaEsteTurno(true);
 
         registrarEvento(
                 jugadorActual.getNombre() + " adjuntó una energía a "
@@ -597,15 +593,14 @@ public class TableroJuego extends JFrame {
         }
 
         Entrenador entrenador = (Entrenador) carta;
+        ReglaCombate reglas = new ReglaCombate();
 
-        // Comprobar el lí­mite de cartas de soporte
-        if (entrenador instanceof Soporte
-                && ultimoTurnoConSoporte == numeroTurno) {
-
+        // Validar límite de Soporte antes de abrir diálogos de selección (ej. Misty)
+        if (entrenador instanceof Soporte && jugadorActual.isSoporteUsadoEsteTurno()) {
             JOptionPane.showMessageDialog(
                     this,
                     "Ya utilizaste una carta de soporte en este turno.",
-                    "Lí­mite de soporte",
+                    "Límite de soporte",
                     JOptionPane.WARNING_MESSAGE);
             return;
         }
@@ -667,23 +662,15 @@ public class TableroJuego extends JFrame {
             }
         }
 
-        // Retirar la carta de la mano y activar su efecto
-        jugadorActual.getMano().removerCarta(indice);
+        String error = reglas.jugarEntrenador(jugadorActual, indice, objetivo);
 
-        entrenador.activarEfecto(jugadorActual, objetivo);
-
-        if (entrenador instanceof Objeto
-                && entrenador.getNombre().equals("Turbo Velocidad")) {
-
-            Objeto turbo = (Objeto) entrenador;
-
-            if (turbo.isTurboActivo()) {
-                turboVelocidadUsada = turbo;
-            }
-        }
-
-        if (entrenador instanceof Soporte) {
-            ultimoTurnoConSoporte = numeroTurno;
+        if (error != null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    error,
+                    "No se puede utilizar",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
         }
 
         registrarEvento(
@@ -717,15 +704,8 @@ public class TableroJuego extends JFrame {
             return;
         }
 
-        // Comprobar el costo de retirada
-        int costoRetirada = activo.getCostoRetirada();
-        if (turboVelocidadUsada != null
-                && turboVelocidadUsada.isTurboActivo()
-                && turboVelocidadUsada.getPokemonAfectado() == activo) {
-
-            costoRetirada = Math.max(0, costoRetirada - 1);
-        }
-
+        ReglaCombate reglas = new ReglaCombate();
+        int costoRetirada = reglas.calcularCostoRetirada(jugadorActual, activo);
         int energiasDisponibles = activo.getEnergiasAdjuntas().size();
 
         if (energiasDisponibles < costoRetirada) {
@@ -777,26 +757,16 @@ public class TableroJuego extends JFrame {
             return;
         }
 
-        // Descartar las energías necesarias para la retirada
-        for (int i = 0; i < costoRetirada; i++) {
-            String energia = activo.getEnergiasAdjuntas().get(0);
-            activo.descartarEnergia(energia);
+        String error = reglas.retirarPokemon(jugadorActual, indice, this::registrarEvento);
+
+        if (error != null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    error,
+                    "No se puede retirar",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
         }
-
-        // Retirar el Pokémon elegido del banco
-        Pokemon nuevoActivo = jugadorActual.getBanco().retirarPokemon(indice);
-
-        // Enviar el anterior activo al banco
-        jugadorActual.getBanco().agregarPokemon(activo);
-
-        // Establecer el nuevo Pokémon activo
-        jugadorActual.setPokemonActivo(nuevoActivo);
-
-        registrarEvento(
-                jugadorActual.getNombre()
-                        + " retiró a " + activo.getNombre()
-                        + " pagando " + costoRetirada + " energía(s). "
-                        + nuevoActivo.getNombre() + " es ahora su Pokémon activo.");
 
         actualizarTablero(jugadorActual, rival, numeroTurno);
     }
@@ -1023,7 +993,7 @@ public class TableroJuego extends JFrame {
         barPS.setValue(p.getPuntosSalud());
         barPS.setString(p.getPuntosSalud() + " / " + p.getPuntosSaludMaximos() + " PS");
 
-        // Color dinámico segúń porcentaje de vida
+        // Color dinámico según porcentaje de vida
         double porcentaje = (double) p.getPuntosSalud() / p.getPuntosSaludMaximos();
         if (porcentaje > 0.5) {
             barPS.setForeground(new Color(46, 160, 67)); // Verde
@@ -1112,18 +1082,15 @@ public class TableroJuego extends JFrame {
 
     // Cambiar el turno del jugador
     private void cambiarTurno() {
-        turboVelocidadUsada = null;
-
         // Intercambiar los jugadores
         Jugador temporal = jugadorActual;
         jugadorActual = rival;
         rival = temporal;
 
-        // Aumentar el número del turno
+        // Aumentar el número del turno y reiniciar estado del jugador
         numeroTurno++;
-        energiaAdjuntadaEsteTurno = false;
-        // Entregar una energía al jugador que comienza su turno
-        jugadorActual.agregarEnergiaZona();
+        jugadorActual.iniciarNuevoTurno();
+
         // Ocultar la mano durante el cambio de turno
         panelMano.removeAll();
         panelMano.revalidate();

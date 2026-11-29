@@ -1,6 +1,7 @@
 package pokemontcg.combate;
 
 import pokemontcg.cartas.Carta;
+import pokemontcg.cartas.Objeto;
 import pokemontcg.cartas.Pokemon;
 
 public class Jugador {
@@ -11,6 +12,11 @@ public class Jugador {
     private Pokemon pokemonActivo;
     private int zonaEnergia;
     private int puntosPremio;
+
+    // Estado de reglas por turno (movido desde la GUI)
+    private boolean soporteUsadoEsteTurno;
+    private boolean energiaAdjuntadaEsteTurno;
+    private Objeto turboVelocidadUsada;
 
     // Constructor que recibe solo el nombre (Resuelve el error en App.java)
     public Jugador(String nombre) {
@@ -26,6 +32,40 @@ public class Jugador {
         this.pokemonActivo = null;
         this.zonaEnergia = 0;
         this.puntosPremio = 0;
+        this.soporteUsadoEsteTurno = false;
+        this.energiaAdjuntadaEsteTurno = false;
+        this.turboVelocidadUsada = null;
+    }
+
+    public void iniciarNuevoTurno() {
+        this.soporteUsadoEsteTurno = false;
+        this.energiaAdjuntadaEsteTurno = false;
+        this.turboVelocidadUsada = null;
+        agregarEnergiaZona();
+    }
+
+    public boolean isSoporteUsadoEsteTurno() {
+        return soporteUsadoEsteTurno;
+    }
+
+    public void setSoporteUsadoEsteTurno(boolean soporteUsadoEsteTurno) {
+        this.soporteUsadoEsteTurno = soporteUsadoEsteTurno;
+    }
+
+    public boolean isEnergiaAdjuntadaEsteTurno() {
+        return energiaAdjuntadaEsteTurno;
+    }
+
+    public void setEnergiaAdjuntadaEsteTurno(boolean energiaAdjuntadaEsteTurno) {
+        this.energiaAdjuntadaEsteTurno = energiaAdjuntadaEsteTurno;
+    }
+
+    public Objeto getTurboVelocidadUsada() {
+        return turboVelocidadUsada;
+    }
+
+    public void setTurboVelocidadUsada(Objeto turboVelocidadUsada) {
+        this.turboVelocidadUsada = turboVelocidadUsada;
     }
 
     public void robarCarta() {
@@ -38,7 +78,7 @@ public class Jugador {
         }
     }
 
-    public String getNombre(){
+    public String getNombre() {
         return nombre;
     }
 
@@ -66,12 +106,12 @@ public class Jugador {
         return zonaEnergia;
     }
 
-    public void agregarEnergiaZona(){
+    public void agregarEnergiaZona() {
         this.zonaEnergia++;
     }
 
-    public void gastarEnergiaZona(){
-        if (this.zonaEnergia > 0){
+    public void gastarEnergiaZona() {
+        if (this.zonaEnergia > 0) {
             this.zonaEnergia--;
         }
     }
@@ -84,7 +124,7 @@ public class Jugador {
         this.puntosPremio += puntos;
     }
 
-    public boolean ganoJuego(){
+    public boolean ganoJuego() {
         return this.puntosPremio >= 3;
     }
 }
