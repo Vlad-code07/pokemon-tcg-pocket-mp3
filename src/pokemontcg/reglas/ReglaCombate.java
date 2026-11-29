@@ -1,7 +1,11 @@
 package pokemontcg.reglas;
 
 import pokemontcg.cartas.Ataque;
+import pokemontcg.cartas.Carta;
+import pokemontcg.cartas.Entrenador;
+import pokemontcg.cartas.Objeto;
 import pokemontcg.cartas.Pokemon;
+import pokemontcg.cartas.Soporte;
 import pokemontcg.combate.Jugador;
 import java.util.function.Consumer;
 
@@ -72,6 +76,111 @@ public class ReglaCombate {
                     "[PREMIO] ¡" + atacante.getNombre()
                             + " gana " + puntosPremio + " punto(s) de premio!");
         }
+    }
+
+    /**
+     * Valida y ejecuta una carta de Entrenador desde la mano del jugador.
+     * Retorna null si se jugó correctamente, o un mensaje de error si incumple una regla.
+     */
+    public String jugarEntrenador(Jugador jugador, int indiceCarta, Pokemon objetivo) {
+        if (jugador == null || indiceCarta < 0 || indiceCarta >= jugador.getMano().getCartas().size()) {
+            return "Carta inválida.";
+        }
+
+        Carta carta = jugador.getMano().getCartas().get(indiceCarta);
+        if (!(carta instanceof Entrenador)) {
+            return "La carta seleccionada no es de Entrenador.";
+        }
+
+        Entrenador entrenador = (Entrenador) carta;
+
+        // Regla: máximo 1 carta de Soporte por turno
+        if (entrenador instanceof Soporte && jugador.isSoporteUsadoEsteTurno()) {
+            return "Ya utilizaste una carta de soporte en este turno.";
+        }
+
+        jugador.getMano().removerCarta(indiceCarta);
+        entrenador.activarEfecto(jugador, objetivo);
+
+        // Regla: registrar Turbo Velocidad si quedó activa en este turno
+        if (entrenador instanceof Objeto && entrenador.getNombre().equals("Turbo Velocidad")) {
+            Objeto turbo = (Objeto) entrenador;
+            if (turbo.isTurboActivo()) {
+                jugador.setTurboVelocidadUsada(turbo);
+            }
+        }
+
+        if (entrenador instanceof Soporte) {
+            jugador.setSoporteUsadoEsteTurno(true);
+        }
+
+        return null;
+    }
+
+    /**
+     * Calcula el costo efectivo de retirada considerando Turbo Velocidad.
+     */
+    public int calcularCostoRetirada(Jugador jugador, Pokemon activo) {
+        if (activo == null) {
+            return 0;
+        }
+        int costoRetirada = activo.getCostoRetirada();
+        Objeto turbo = (jugador != null) ? jugador.getTurboVelocidadUsada() : null;
+
+        if (turbo != null && turbo.isTurboActivo() && turbo.getPokemonAfectado() == activo) {
+            costoRetirada = Math.max(0, costoRetirada - 1);
+        }
+        return costoRetirada;
+    }
+
+    /**
+     * Valida si el Pokémon activo puede retirarse y realiza el intercambio con el banco.
+     * Retorna null si la retirada fue exitosa, o un mensaje de error en caso contrario.
+     */
+    public String retirarPokemon(Jugador jugador, int indiceBanco, Consumer<String> registrarEvento) {
+        if (jugador == null) {
+            return "Jugador inválido.";
+        }
+
+        Pokemon activo = jugador.getPokemonActivo();
+        if (activo == null) {
+            return "No tienes un Pokémon activo para retirar.";
+        }
+
+        if (jugador.getBanco().estaVacio()) {
+            return "No tienes Pokémon en el banco para reemplazar al activo.";
+        }
+
+        int costoRetirada = calcularCostoRetirada(jugador, activo);
+        int energiasDisponibles = activo.getEnergiasAdjuntas().size();
+
+        if (energiasDisponibles < costoRetirada) {
+            return activo.getNombre() + " necesita " + costoRetirada
+                    + " energía(s) para retirarse, pero solo tiene " + energiasDisponibles + ".";
+        }
+
+        if (indiceBanco < 0 || indiceBanco >= jugador.getBanco().getPokemones().size()) {
+            return "Selección de banco inválida.";
+        }
+
+        // Descartar las energías necesarias para la retirada
+        for (int i = 0; i < costoRetirada; i++) {
+            String energia = activo.getEnergiasAdjuntas().get(0);
+            activo.descartarEnergia(energia);
+        }
+
+        Pokemon nuevoActivo = jugador.getBanco().retirarPokemon(indiceBanco);
+        jugador.getBanco().agregarPokemon(activo);
+        jugador.setPokemonActivo(nuevoActivo);
+
+        if (registrarEvento != null) {
+            registrarEvento.accept(
+                    jugador.getNombre() + " retiró a " + activo.getNombre()
+                            + " pagando " + costoRetirada + " energía(s). "
+                            + nuevoActivo.getNombre() + " es ahora su Pokémon activo.");
+        }
+
+        return null;
     }
 
     /**
