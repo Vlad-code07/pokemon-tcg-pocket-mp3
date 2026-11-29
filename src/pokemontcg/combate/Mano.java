@@ -8,7 +8,7 @@ import pokemontcg.cartas.Carta;
 public class Mano {
     private List<Carta> cartas;
 
-    public Mano(){
+    public Mano() {
         this.cartas = new ArrayList<>();
     }
 
@@ -18,18 +18,20 @@ public class Mano {
         }
     }
 
-    public Carta removerCarta(int indice){
-        if (indice >= 0 && indice < cartas.size()){
+    public Carta removerCarta(int indice) {
+        if (indice >= 0 && indice < cartas.size()) {
             return cartas.remove(indice);
         }
         return null;
     }
 
-    public void mostrarMano(){
-        System.out.println("Tu mano (" + cartas.size() + " cartas):");
-        for (int i = 0; i < cartas.size(); i++){
-            System.out.println((i + 1) + ". " + cartas.get(i).getNombre());
+    public String obtenerResumenMano() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Tu mano (").append(cartas.size()).append(" cartas):\n");
+        for (int i = 0; i < cartas.size(); i++) {
+            sb.append(i + 1).append(". ").append(cartas.get(i).getNombre()).append("\n");
         }
+        return sb.toString();
     }
 
     public List<Carta> getCartas() {
