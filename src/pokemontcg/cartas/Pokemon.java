@@ -3,7 +3,7 @@ package pokemontcg.cartas;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Pokemon extends Carta {
+public abstract class Pokemon extends Carta {
 
     public static final String BASICO = "Básico";
     public static final String FASE1 = "Fase1";
@@ -14,39 +14,37 @@ public class Pokemon extends Carta {
     private int puntosSaludMaximos;
     private int costoRetirada;
     private String debilidad;
-    private String etapa; // Campo de etapa para la regla del mazo
     private List<Ataque> ataques;
     private List<String> energiasAdjuntas;
     private List<Pokemon> cartasDebajo;
     private boolean esEx;
-    private int turnoEnJuego; // Nuevo campo para almacenar el turno en que el Pokémon fue jugado
+    private int turnoEnJuego;
 
-    // Constructor sin debilidad
     public Pokemon(String nombre, String tipo, int puntosSalud,
                    int costoRetirada, boolean esEx) {
-        this(nombre, tipo, puntosSalud, costoRetirada, "", BASICO, esEx);
+        this(nombre, tipo, puntosSalud, costoRetirada, "", esEx);
     }
 
-    // Constructor con debilidad y etapa por defecto
     public Pokemon(String nombre, String tipo, int puntosSalud,
                    int costoRetirada, String debilidad, boolean esEx) {
-        this(nombre, tipo, puntosSalud, costoRetirada, debilidad, BASICO, esEx);
-    }
-
-    // Constructor completo
-    public Pokemon(String nombre, String tipo, int puntosSalud,
-                   int costoRetirada, String debilidad, String etapa, boolean esEx) {
         super(nombre, "Pokemon");
         this.tipo = tipo;
         this.puntosSalud = puntosSalud;
         this.puntosSaludMaximos = puntosSalud;
         this.costoRetirada = costoRetirada;
         this.debilidad = debilidad;
-        this.etapa = (etapa != null && !etapa.isBlank()) ? etapa : BASICO;
         this.esEx = esEx;
         this.ataques = new ArrayList<>();
         this.energiasAdjuntas = new ArrayList<>();
         this.cartasDebajo = new ArrayList<>();
+    }
+
+    public abstract String getEtapa();
+
+    public abstract boolean puedeEvolucionarDe(Pokemon anterior);
+
+    public boolean esBasico() {
+        return false;
     }
 
     public String getTipo() {
@@ -74,20 +72,12 @@ public class Pokemon extends Carta {
         return debilidad;
     }
 
-    public String getEtapa() {
-        return etapa;
-    }
-
     public List<Ataque> getAtaques() {
         return new ArrayList<>(ataques);
     }
 
     public List<String> getEnergiasAdjuntas() {
         return new ArrayList<>(energiasAdjuntas);
-    }
-
-    public boolean esBasico(){
-        return BASICO.equals(etapa); 
     }
 
     public boolean esEx() {
@@ -145,7 +135,7 @@ public class Pokemon extends Carta {
         return new ArrayList<>(cartasDebajo);
     }
 
-    public void heredarEstado(Pokemon anterior){
+    public void heredarEstado(Pokemon anterior) {
         int danio = anterior.getPuntosSaludMaximos() - anterior.getPuntosSalud();
         this.puntosSalud = Math.max(0, this.puntosSaludMaximos - danio);
         this.energiasAdjuntas = new ArrayList<>(anterior.getEnergiasAdjuntas());

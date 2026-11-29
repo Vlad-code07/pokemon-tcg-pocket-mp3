@@ -4,8 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import pokemontcg.cartas.Ataque;
-import pokemontcg.cartas.Pokemon;
 import pokemontcg.cartas.PokemonEvolucion;
+import pokemontcg.cartas.PokemonFase1;
+import pokemontcg.cartas.PokemonFase2;
 
 public class CatalogoEvolucion {
 
@@ -14,43 +15,43 @@ public class CatalogoEvolucion {
         List<PokemonEvolucion> evoluciones = new ArrayList<>();
 
         // 1. Raichu (evolución de Pikachu)
-        PokemonEvolucion raichu = new PokemonEvolucion("Raichu", "Eléctrico", 100, 1, "", Pokemon.FASE1, false, "Pikachu");
+        PokemonEvolucion raichu = new PokemonFase1("Raichu", "Eléctrico", 100, 1, "", false, "Pikachu");
         raichu.agregarAtaque(
                 new Ataque("Trueno", "Eléctrico", 2, 60));
         evoluciones.add(raichu);
 
         // 2. Charmeleon (evolución de Charmander)
-        PokemonEvolucion charmeleon = new PokemonEvolucion("Charmeleon", "Fuego", 90, 2, "Agua", Pokemon.FASE1, false, "Charmander");
+        PokemonEvolucion charmeleon = new PokemonFase1("Charmeleon", "Fuego", 90, 2, "Agua", false, "Charmander");
         charmeleon.agregarAtaque(
                 new Ataque("Garra Ígnea", "Fuego", 2, 50));
         evoluciones.add(charmeleon);
 
         // 3. Charizard (evolución de Charmeleon)
-        PokemonEvolucion charizard = new PokemonEvolucion("Charizard", "Fuego", 150, 2, "Agua", Pokemon.FASE2, false, "Charmeleon");
+        PokemonEvolucion charizard = new PokemonFase2("Charizard", "Fuego", 150, 2, "Agua", false, "Charmeleon");
         charizard.agregarAtaque(
                 new Ataque("Giro Fuego", "Fuego", 4, 120));
         evoluciones.add(charizard);
 
         // 4. Wartortle (evolución de Squirtle)
-        PokemonEvolucion wartortle = new PokemonEvolucion("Wartortle", "Agua", 80, 1, "Eléctrico", Pokemon.FASE1, false, "Squirtle");
+        PokemonEvolucion wartortle = new PokemonFase1("Wartortle", "Agua", 80, 1, "Eléctrico", false, "Squirtle");
         wartortle.agregarAtaque(
                 new Ataque("Salpicadura", "Agua", 2, 40));
         evoluciones.add(wartortle);
 
         // 5. Blastoise (evolución de Wartortle)
-        PokemonEvolucion blastoise = new PokemonEvolucion("Blastoise", "Agua", 150, 3, "Eléctrico", Pokemon.FASE2, false, "Wartortle");
+        PokemonEvolucion blastoise = new PokemonFase2("Blastoise", "Agua", 150, 3, "Eléctrico", false, "Wartortle");
         blastoise.agregarAtaque(
                 new Ataque("Hidrobomba", "Agua", 3, 100));
         evoluciones.add(blastoise);
 
         // 6. Wigglytuff (evolución de Jigglypuff)
-        PokemonEvolucion wigglytuff = new PokemonEvolucion("Wigglytuff", "Incoloro", 110, 2, "Psiquico", Pokemon.FASE1, false, "Jigglypuff");
+        PokemonEvolucion wigglytuff = new PokemonFase1("Wigglytuff", "Incoloro", 110, 2, "Psiquico", false, "Jigglypuff");
         wigglytuff.agregarAtaque(
                 new Ataque("Bofetón", "Incoloro", 2, 50));
         evoluciones.add(wigglytuff);
 
         // 7. Gyarados (evolución de Magikarp)
-        PokemonEvolucion gyarados = new PokemonEvolucion("Gyarados", "Agua", 150, 4, "Eléctrico", Pokemon.FASE1, false, "Magikarp");
+        PokemonEvolucion gyarados = new PokemonFase1("Gyarados", "Agua", 150, 4, "Eléctrico", false, "Magikarp");
         gyarados.agregarAtaque(
                 new Ataque("Hiperrayo", "Agua", 4, 100));
         evoluciones.add(gyarados);

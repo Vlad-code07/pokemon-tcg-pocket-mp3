@@ -8,32 +8,24 @@ import pokemontcg.combate.Jugador;
 
 public class ReglaEvolucion {
 
-    private String etapaPrevia(String etapa) {
-        if (Pokemon.FASE1.equals(etapa)) {
-            return Pokemon.BASICO;
-        } else if (Pokemon.FASE2.equals(etapa)) {
-            return Pokemon.FASE1;
-        }
-        return "";
-    }
-    
     public String validarEvolucion(Jugador jugador, Pokemon pokemonObjetivo, PokemonEvolucion carta, int turno) {
 
-        if (turno <= 2){
+        if (turno <= 2) {
             return "No puedes evolucionar en tu primer turno";
         }
 
-        boolean enJuego = pokemonObjetivo == jugador.getPokemonActivo() || jugador.getBanco().getPokemones().contains(pokemonObjetivo);
+        boolean enJuego = pokemonObjetivo == jugador.getPokemonActivo()
+                || jugador.getBanco().getPokemones().contains(pokemonObjetivo);
 
         if (!enJuego) {
             return "El Pokémon objetivo no está en juego";
         }
 
-        if (!carta.getNombrePreEvolucion().equals(pokemonObjetivo.getNombre())){
+        if (!carta.getNombrePreEvolucion().equals(pokemonObjetivo.getNombre())) {
             return carta.getNombre() + " no evoluciona de " + pokemonObjetivo.getNombre();
         }
 
-        if (!etapaPrevia(carta.getEtapa()).equals(pokemonObjetivo.getEtapa())) {
+        if (!carta.puedeEvolucionarDe(pokemonObjetivo)) {
             return "No puede evolucionar de " + pokemonObjetivo.getNombre() + " a " + carta.getEtapa();
         }
 
@@ -45,7 +37,7 @@ public class ReglaEvolucion {
     }
 
     public String evolucionarPokemon(Jugador jugador, Pokemon pokemonObjetivo, PokemonEvolucion carta, int turno) {
-        
+
         int indiceMano = jugador.getMano().getCartas().indexOf(carta);
 
         if (indiceMano == -1) {
