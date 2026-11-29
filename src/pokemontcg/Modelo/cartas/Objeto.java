@@ -1,7 +1,8 @@
-package pokemontcg.Modelo.cartas;
+package pokemontcg.modelo.cartas;
 
 import java.util.Iterator;
-import pokemontcg.Modelo.combate.Jugador;
+
+import pokemontcg.modelo.combate.Jugador;
 
 public class Objeto extends Entrenador {
 

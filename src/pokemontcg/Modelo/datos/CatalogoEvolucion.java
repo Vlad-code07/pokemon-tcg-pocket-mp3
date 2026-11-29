@@ -1,12 +1,12 @@
-package pokemontcg.Modelo.datos;
+package pokemontcg.modelo.datos;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import pokemontcg.Modelo.cartas.Ataque;
-import pokemontcg.Modelo.cartas.PokemonEvolucion;
-import pokemontcg.Modelo.cartas.PokemonFase1;
-import pokemontcg.Modelo.cartas.PokemonFase2;
+import pokemontcg.modelo.cartas.Ataque;
+import pokemontcg.modelo.cartas.PokemonEvolucion;
+import pokemontcg.modelo.cartas.PokemonFase1;
+import pokemontcg.modelo.cartas.PokemonFase2;
 
 public class CatalogoEvolucion {
 

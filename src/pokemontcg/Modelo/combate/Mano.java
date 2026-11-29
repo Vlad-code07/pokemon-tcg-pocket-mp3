@@ -1,9 +1,9 @@
-package pokemontcg.Modelo.combate;
+package pokemontcg.modelo.combate;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import pokemontcg.Modelo.cartas.Carta;
+import pokemontcg.modelo.cartas.Carta;
 
 public class Mano {
     private List<Carta> cartas;

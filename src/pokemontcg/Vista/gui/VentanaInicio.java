@@ -1,9 +1,11 @@
-package pokemontcg.Vista.gui;
+package pokemontcg.vista.gui;
 
-import pokemontcg.Modelo.combate.Jugador;
-import pokemontcg.Modelo.combate.Mazo;
-import pokemontcg.Modelo.datos.CatalogoMazos;
 import javax.swing.*;
+
+import pokemontcg.modelo.combate.Jugador;
+import pokemontcg.modelo.combate.Mazo;
+import pokemontcg.modelo.datos.CatalogoMazos;
+
 import java.awt.*;
 
 

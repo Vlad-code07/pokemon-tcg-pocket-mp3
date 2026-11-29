@@ -1,4 +1,4 @@
-package pokemontcg.Modelo.cartas;
+package pokemontcg.modelo.cartas;
 
 public class PokemonBasico extends Pokemon {
 

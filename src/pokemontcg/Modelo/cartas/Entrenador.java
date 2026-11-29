@@ -1,6 +1,6 @@
-package pokemontcg.Modelo.cartas;
+package pokemontcg.modelo.cartas;
 
-import pokemontcg.Modelo.combate.Jugador;
+import pokemontcg.modelo.combate.Jugador;
 
 public abstract class Entrenador extends Carta implements Activable {
 

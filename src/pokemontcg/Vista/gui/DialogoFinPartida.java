@@ -1,4 +1,4 @@
-package pokemontcg.Vista.gui;
+package pokemontcg.vista.gui;
 
 import javax.swing.*;
 import java.awt.*;

@@ -1,9 +1,9 @@
-package pokemontcg.Modelo.reglas;
+package pokemontcg.modelo.reglas;
 
-import pokemontcg.Modelo.cartas.Carta;
-import pokemontcg.Modelo.cartas.Pokemon;
-import pokemontcg.Modelo.combate.Mazo;
-import pokemontcg.Modelo.combate.Jugador;
+import pokemontcg.modelo.cartas.Carta;
+import pokemontcg.modelo.cartas.Pokemon;
+import pokemontcg.modelo.combate.Jugador;
+import pokemontcg.modelo.combate.Mazo;
 
 public class ValidacionMazo {
 

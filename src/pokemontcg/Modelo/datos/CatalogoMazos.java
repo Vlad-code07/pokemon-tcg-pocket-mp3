@@ -1,17 +1,17 @@
-package pokemontcg.Modelo.datos;
+package pokemontcg.modelo.datos;
 
 import java.util.List;
 
-import pokemontcg.Modelo.cartas.Ataque;
-import pokemontcg.Modelo.cartas.Entrenador;
-import pokemontcg.Modelo.cartas.Objeto;
-import pokemontcg.Modelo.cartas.Pokemon;
-import pokemontcg.Modelo.cartas.PokemonBasico;
-import pokemontcg.Modelo.cartas.PokemonEvolucion;
-import pokemontcg.Modelo.cartas.PokemonFase1;
-import pokemontcg.Modelo.cartas.PokemonFase2;
-import pokemontcg.Modelo.cartas.Soporte;
-import pokemontcg.Modelo.combate.Mazo;
+import pokemontcg.modelo.cartas.Ataque;
+import pokemontcg.modelo.cartas.Entrenador;
+import pokemontcg.modelo.cartas.Objeto;
+import pokemontcg.modelo.cartas.Pokemon;
+import pokemontcg.modelo.cartas.PokemonBasico;
+import pokemontcg.modelo.cartas.PokemonEvolucion;
+import pokemontcg.modelo.cartas.PokemonFase1;
+import pokemontcg.modelo.cartas.PokemonFase2;
+import pokemontcg.modelo.cartas.Soporte;
+import pokemontcg.modelo.combate.Mazo;
 
 public class CatalogoMazos {
 

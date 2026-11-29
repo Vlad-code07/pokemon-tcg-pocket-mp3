@@ -1,4 +1,4 @@
-package pokemontcg.Modelo.cartas;
+package pokemontcg.modelo.cartas;
 
 import java.util.ArrayList;
 import java.util.List;

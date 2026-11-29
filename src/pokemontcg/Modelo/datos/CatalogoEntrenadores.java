@@ -1,11 +1,11 @@
-package pokemontcg.Modelo.datos;
+package pokemontcg.modelo.datos;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import pokemontcg.Modelo.cartas.Entrenador;
-import pokemontcg.Modelo.cartas.Objeto;
-import pokemontcg.Modelo.cartas.Soporte;
+import pokemontcg.modelo.cartas.Entrenador;
+import pokemontcg.modelo.cartas.Objeto;
+import pokemontcg.modelo.cartas.Soporte;
 
 public class CatalogoEntrenadores {
 

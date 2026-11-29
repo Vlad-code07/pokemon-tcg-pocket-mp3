@@ -1,10 +1,10 @@
-package pokemontcg.Modelo.reglas;
+package pokemontcg.modelo.reglas;
 
 import java.util.List;
 
-import pokemontcg.Modelo.cartas.Pokemon;
-import pokemontcg.Modelo.cartas.PokemonEvolucion;
-import pokemontcg.Modelo.combate.Jugador;
+import pokemontcg.modelo.cartas.Pokemon;
+import pokemontcg.modelo.cartas.PokemonEvolucion;
+import pokemontcg.modelo.combate.Jugador;
 
 public class ReglaEvolucion {
 

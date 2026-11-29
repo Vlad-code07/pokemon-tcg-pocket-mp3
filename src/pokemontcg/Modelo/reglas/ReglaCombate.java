@@ -1,13 +1,14 @@
-package pokemontcg.Modelo.reglas;
+package pokemontcg.modelo.reglas;
 
-import pokemontcg.Modelo.cartas.Ataque;
-import pokemontcg.Modelo.cartas.Carta;
-import pokemontcg.Modelo.cartas.Entrenador;
-import pokemontcg.Modelo.cartas.Objeto;
-import pokemontcg.Modelo.cartas.Pokemon;
-import pokemontcg.Modelo.cartas.Soporte;
-import pokemontcg.Modelo.combate.Jugador;
 import java.util.function.Consumer;
+
+import pokemontcg.modelo.cartas.Ataque;
+import pokemontcg.modelo.cartas.Carta;
+import pokemontcg.modelo.cartas.Entrenador;
+import pokemontcg.modelo.cartas.Objeto;
+import pokemontcg.modelo.cartas.Pokemon;
+import pokemontcg.modelo.cartas.Soporte;
+import pokemontcg.modelo.combate.Jugador;
 
 public class ReglaCombate {
 

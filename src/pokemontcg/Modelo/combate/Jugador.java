@@ -1,8 +1,8 @@
-package pokemontcg.Modelo.combate;
+package pokemontcg.modelo.combate;
 
-import pokemontcg.Modelo.cartas.Carta;
-import pokemontcg.Modelo.cartas.Objeto;
-import pokemontcg.Modelo.cartas.Pokemon;
+import pokemontcg.modelo.cartas.Carta;
+import pokemontcg.modelo.cartas.Objeto;
+import pokemontcg.modelo.cartas.Pokemon;
 
 public class Jugador {
     private String nombre;

@@ -1,20 +1,21 @@
-package pokemontcg.Vista.gui;
+package pokemontcg.vista.gui;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
+
+import pokemontcg.modelo.cartas.Ataque;
+import pokemontcg.modelo.cartas.Carta;
+import pokemontcg.modelo.cartas.Entrenador;
+import pokemontcg.modelo.cartas.Pokemon;
+import pokemontcg.modelo.cartas.PokemonEvolucion;
+import pokemontcg.modelo.cartas.Soporte;
+import pokemontcg.modelo.combate.Jugador;
+import pokemontcg.modelo.reglas.ReglaCombate;
+import pokemontcg.modelo.reglas.ReglaEvolucion;
+import pokemontcg.modelo.reglas.ValidacionMazo;
+
 import java.awt.*;
 import java.util.List;
-
-import pokemontcg.Modelo.cartas.Carta;
-import pokemontcg.Modelo.cartas.Pokemon;
-import pokemontcg.Modelo.reglas.ValidacionMazo;
-import pokemontcg.Modelo.reglas.ReglaCombate;
-import pokemontcg.Modelo.combate.Jugador;
-import pokemontcg.Modelo.cartas.Ataque;
-import pokemontcg.Modelo.cartas.PokemonEvolucion;
-import pokemontcg.Modelo.reglas.ReglaEvolucion;
-import pokemontcg.Modelo.cartas.Entrenador;
-import pokemontcg.Modelo.cartas.Soporte;
 
 public class TableroJuego extends JFrame {
 

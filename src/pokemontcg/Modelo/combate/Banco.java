@@ -1,8 +1,9 @@
-package pokemontcg.Modelo.combate;
+package pokemontcg.modelo.combate;
 
 import java.util.ArrayList;
 import java.util.List;
-import pokemontcg.cartas.Pokemon;
+
+import pokemontcg.modelo.cartas.Pokemon;
 
 public class Banco {
 
