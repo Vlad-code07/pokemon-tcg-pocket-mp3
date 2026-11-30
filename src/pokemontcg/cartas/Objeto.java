@@ -28,9 +28,6 @@ public class Objeto extends Entrenador {
 
                 if (pokemonActivo != null) {
                     pokemonActivo.curar(20);
-                    System.out.println("El Pokémon activo recuperó 20 puntos de salud.");
-                } else {
-                    System.out.println("No hay un Pokémon activo para curar.");
                 }
                 break;
 
@@ -44,14 +41,9 @@ public class Objeto extends Entrenador {
                     if (carta instanceof Pokemon && ((Pokemon) carta).esBasico()) {
                         iterador.remove();
                         jugador.getMano().agregarCarta(carta);
-
-                        System.out.println("Se agregó " + carta.getNombre()
-                                + " a la mano.");
                         return;
                     }
                 }
-
-                System.out.println("No se encontraron Pokémon básicos.");
                 break;
 
             case "Turbo Velocidad":
@@ -59,15 +51,10 @@ public class Objeto extends Entrenador {
                 if (activoTurbo != null) {
                     this.pokemonAfectado = activoTurbo;
                     this.turboActivo = true;
-                    System.out.println("Se redujo el costo de retirada de " 
-                            + activoTurbo.getNombre() + " durante este turno.");
-                } else {
-                    System.out.println("No hay un Pokémon activo para aplicar Turbo Velocidad.");
                 }
                 break;
 
             default:
-                System.out.println("Efecto de objeto no definido para: " + getNombre());
                 break;
         }
     }

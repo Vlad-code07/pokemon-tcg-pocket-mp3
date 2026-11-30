@@ -18,12 +18,10 @@ public class Jugador {
     private boolean energiaAdjuntadaEsteTurno;
     private Objeto turboVelocidadUsada;
 
-    // Constructor que recibe solo el nombre (Resuelve el error en App.java)
     public Jugador(String nombre) {
         this(nombre, new Mazo());
     }
 
-    // Constructor que recibe nombre y mazo
     public Jugador(String nombre, Mazo mazo) {
         this.nombre = nombre;
         this.mano = new Mano();
@@ -68,14 +66,13 @@ public class Jugador {
         this.turboVelocidadUsada = turboVelocidadUsada;
     }
 
-    public void robarCarta() {
+    public Carta robarCarta() {
         if (!mazo.estaVacio()) {
             Carta cartaRobada = mazo.robarCarta();
             mano.agregarCarta(cartaRobada);
-            System.out.println("[ROBO] ¡" + nombre + " robó la carta " + cartaRobada.getNombre() + "!");
-        } else {
-            System.out.println("[ROBO] " + nombre + " intentó robar carta pero el mazo está vacío.");
+            return cartaRobada;
         }
+        return null;
     }
 
     public String getNombre() {
