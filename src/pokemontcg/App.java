@@ -2,7 +2,7 @@ package pokemontcg;
 
 import javax.swing.SwingUtilities;
 
-import pokemontcg.Vista.gui.VentanaInicio;
+import pokemontcg.vista.gui.VentanaInicio;
 
 
 public class App {
