@@ -4,22 +4,21 @@ import pokemontcg.modelo.cartas.Carta;
 import pokemontcg.modelo.cartas.Pokemon;
 import pokemontcg.modelo.combate.Jugador;
 import pokemontcg.modelo.combate.Mazo;
+import java.util.List;
 
 public class ValidacionMazo {
 
     public static boolean validarMazo(Mazo mazo) {
         if (mazo.getCartas().size() != 20) {
-            System.out.println("El mazo debe contener exactamente 20 cartas.");
             return false;
         }
 
         int contieneBasico = 0;
-        java.util.List<Carta> listaCartas = mazo.getCartas();
-        
+        List<Carta> listaCartas = mazo.getCartas();
+
         for (int i = 0; i < listaCartas.size(); i++) {
             Carta cartaActual = listaCartas.get(i);
 
-            // Se valida correctamente si la carta es un Pokémon Básico
             if (cartaActual instanceof Pokemon) {
                 Pokemon p = (Pokemon) cartaActual;
                 if (p.esBasico()) {
@@ -34,24 +33,20 @@ public class ValidacionMazo {
                 if (listaCartas.get(j).getNombre().equals(nombreActual)) {
                     repeticiones++;
                 }
-            }    
+            }
 
             if (repeticiones > 2) {
-                System.out.println("La carta " + nombreActual + " se repite más de 2 veces en el mazo.");
                 return false;
             }
-        }    
-
-        if (contieneBasico < 6) {
-            System.out.println("El mazo debe contener al menos 6 Pokémon básicos.");
-            return false;
         }
-        System.out.println("¡Mazo validado exitosamente!");
-        return true;
+
+        return contieneBasico >= 6;
     }
 
     public static void repartirManoInicial(Jugador jugador) {
-        if (jugador == null || jugador.getMazo() == null) return;
+        if (jugador == null || jugador.getMazo() == null) {
+            return;
+        }
 
         boolean tieneBasicoValido = false;
 
@@ -70,7 +65,7 @@ public class ValidacionMazo {
                 }
             }
 
-            // 3. Garantizar al menos 1 Pokémon básico que NO sea ex
+            // 3. Garantizar al menos 1 Pokémon básico
             for (Carta carta : jugador.getMano().getCartas()) {
                 if (carta instanceof Pokemon) {
                     Pokemon p = (Pokemon) carta;
@@ -79,10 +74,6 @@ public class ValidacionMazo {
                         break;
                     }
                 }
-            }
-            
-            if (!tieneBasicoValido) {
-                System.out.println("¡" + jugador.getNombre() + " no tiene Pokémon básicos iniciales (no-ex). Rebarajando!");
             }
         }
     }
