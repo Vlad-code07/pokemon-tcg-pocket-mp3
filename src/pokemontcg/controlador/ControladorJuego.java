@@ -161,8 +161,6 @@ public class ControladorJuego {
                     jugadorActual.getNombre() + " colocó a "
                             + pokemon.getNombre() + " en el banco.");
 
-            vista.mostrarEstadoCampo(jugadorActual, rival, numeroTurno);
-
         } else {
             vista.mostrarError("No puedes colocar más Pokémon en el banco.");
         }
@@ -207,8 +205,6 @@ public class ControladorJuego {
         vista.mostrarMensaje(
                 jugadorActual.getNombre() + " adjuntó energía a "
                         + objetivo.getNombre());
-
-        vista.mostrarEstadoCampo(jugadorActual, rival, numeroTurno);
     }
 
     private void realizarAtaque() {
@@ -262,8 +258,6 @@ public class ControladorJuego {
                                 + siguiente.getNombre() + " como Pokémon activo.");
             }
         }
-
-        vista.mostrarEstadoCampo(jugadorActual, rival, numeroTurno);
 
         if (reglas.verificarGanador(jugadorActual, rival)) {
 
@@ -331,8 +325,6 @@ public class ControladorJuego {
         vista.mostrarMensaje(
                 objetivo.getNombre() + " evolucionó a "
                         + cartaElegida.getNombre() + ".");
-
-        vista.mostrarEstadoCampo(jugadorActual, rival, numeroTurno);
     }
 
     private void jugarEntrenador() {
@@ -436,49 +428,49 @@ public class ControladorJuego {
             vista.mostrarError(error);
             return;
         }
-
-        vista.mostrarEstadoCampo(jugadorActual, rival, numeroTurno);
     }
 
     private void ejecutarAccion() {
 
-        int accion = vista.pedirAccion(jugadorActual);
+    int accion = vista.pedirAccion(jugadorActual);
 
-        switch (accion) {
+    switch (accion) {
 
-            case 1:
-                adjuntarEnergia();
-                break;
+        case 1:
+            adjuntarEnergia();
+            break;
 
-            case 2:
-                jugarEntrenador();
-                break;
+        case 2:
+            jugarEntrenador();
+            break;
 
-            case 3:
-                colocarPokemonEnBanco();
-                break;
+        case 3:
+            colocarPokemonEnBanco();
+            break;
 
-            case 4:
-                retirarPokemon();
-                break;
+        case 4:
+            retirarPokemon();
+            break;
 
-            case 5:
-                realizarAtaque();
-                break;
+        case 5:
+            realizarAtaque();
+            break;
 
-            case 6:
-                evolucionarPokemon();
-                break;
+        case 6:
+            evolucionarPokemon();
+            break;
 
-            case 7:
-                cambiarTurno();
-                break;
+        case 7:
+            cambiarTurno();
+            break;
 
-            default:
-                vista.mostrarError("Selecciona una acción válida.");
-                break;
-        }
+        default:
+            vista.mostrarError("Selecciona una acción válida.");
+            break;
     }
+
+    vista.mostrarEstadoCampo(jugadorActual, rival, numeroTurno);
+}
 
     private void cambiarTurno() {
 
@@ -493,32 +485,44 @@ public class ControladorJuego {
         jugadorActual.robarCarta();
 
         vista.notificarCambioTurno(jugadorActual);
-        vista.mostrarEstadoCampo(jugadorActual, rival, numeroTurno);
     }
 
-    public void jugar() {
+    public boolean prepararPartida() {
+    return iniciarPartida();
+}
 
-        if (!iniciarPartida()) {
-            return;
-        }
+public boolean ejecutarSiguienteAccion() {
 
-        while (juegoActivo) {
-
-            if (jugadorActual.getMazo().estaVacio()) {
-
-                vista.mostrarMensaje(
-                        jugadorActual.getNombre()
-                                + " no tiene cartas para robar.");
-
-                vista.anunciarGanador(
-                        rival,
-                        "El rival se quedó sin cartas en su mazo.");
-
-                break;
-            }
-
-            ejecutarAccion();
-        }
+    if (!juegoActivo) {
+        return false;
     }
 
+    if (jugadorActual.getMazo().estaVacio()) {
+
+        vista.mostrarMensaje(
+                jugadorActual.getNombre()
+                        + " no tiene cartas para robar.");
+
+        vista.anunciarGanador(
+                rival,
+                "El rival se quedó sin cartas en su mazo.");
+
+        juegoActivo = false;
+        return false;
+    }
+
+    ejecutarAccion();
+    return juegoActivo;
+}
+
+public void jugar() {
+
+    if (!prepararPartida()) {
+        return;
+    }
+
+    while (juegoActivo) {
+        ejecutarSiguienteAccion();
+    }
+}
 }
