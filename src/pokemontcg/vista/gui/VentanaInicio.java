@@ -5,6 +5,7 @@ import javax.swing.*;
 import pokemontcg.modelo.combate.Jugador;
 import pokemontcg.modelo.combate.Mazo;
 import pokemontcg.modelo.datos.CatalogoMazos;
+import pokemontcg.controlador.ControladorJuego;
 
 import java.awt.*;
 
@@ -165,13 +166,42 @@ public class VentanaInicio extends JFrame {
         Jugador jugador1 = new Jugador(nombre1, mazoJugador1);
         Jugador jugador2 = new Jugador(nombre2, mazoJugador2);
 
-        // Abrir el tablero
-        TableroJuego tablero = new TableroJuego(jugador1, jugador2);
+        // Crear el tablero gráfico
+TableroJuego tablero = new TableroJuego(jugador1, jugador2);
 
-        tablero.setVisible(true);
+// Crear la vista gráfica
+VistaGUI vista = new VistaGUI(tablero);
 
-        // Cerrar la ventana de inicio
-        dispose();
+// Crear el controlador con la vista gráfica
+ControladorJuego controlador = new ControladorJuego(
+        vista,
+        jugador1,
+        jugador2
+);
+
+// Mostrar el tablero
+tablero.setVisible(true);
+
+// Cerrar la ventana de inicio
+dispose();
+
+// Preparar la partida
+if (controlador.prepararPartida()) {
+
+    // Ejecutar las acciones de una en una
+    javax.swing.Timer temporizador = new javax.swing.Timer(100, e -> {
+
+        if (controlador.ejecutarSiguienteAccion()) {
+            ((javax.swing.Timer) e.getSource()).restart();
+        }
+
+    });
+
+    // El temporizador se ejecuta una sola vez
+    temporizador.setRepeats(false);
+
+    temporizador.start();
+}
     }
 
     // Métodos para obtener los datos de los jugadores
