@@ -1,73 +1,35 @@
-# pokemon-tcg-pocket
-Simulación por consola de Pokémon TCG Pocket en Java 21 para el Mini Proyecto 1
+# Pokémon TCG Pocket - Mini Proyecto 3
 
-# Descripción del proyecto
-Este proyecto consiste en desarrollar una simulación por consola del juego de cartas Pokémon TCG Pocket, utilizando Java 21.
+## Descripción del proyecto
 
-El sistema implementará las mecánicas solicitadas para la expansión Genetic Apex y aplicará los principios de Programación Orientada a Objetos: encapsulamiento, herencia, polimorfismo, clases abstractas e interfaces.
+Este proyecto consiste en una simulación del juego de cartas Pokémon TCG Pocket, desarrollada en Java 21.
 
-# Tecnologías
-- Java 21
-- Git
-- GitHub
-- Bibliotecas estándar de Java SE
+El programa cuenta con dos modalidades de interacción: una mediante consola y otra mediante una interfaz gráfica. Para organizar el código se utiliza el patrón de arquitectura Modelo-Vista-Controlador (MVC).
 
-# Integrantes
-- Andry Enriquez Rodriguez — Modelo de datos, cartas y líder de GitHub.
-- Julián Silva — Motor de combate y reglas.
-- Vladimir Tello — Flujo de turnos, interfaz de consola y documentación.
+## Tecnologías utilizadas
 
-# Funcionalidades previstas
-- Sistema de cartas Pokémon y entrenador.
-- Construcción y validación de mazos de 20 cartas.
-- Gestión de jugadores, manos, banco y energías.
-- Sistema de turnos y combate.
-- Ataques, debilidades y puntos de premio.
-- Condiciones de victoria.
-- Interfaz de consola con menús numerados.
+- Java 21.
+- Swing para la interfaz gráfica.
+- Git para el control de versiones.
+- GitHub para el alojamiento del repositorio y el trabajo colaborativo.
 
-# Requisitos
-- Tener instalado el JDK 21.
-- Disponer de una terminal o entorno de desarrollo compatible con Java.
+## Integrantes
 
-# Estado del proyecto
-En desarrollo.
+- Andry Enriquez Rodriguez.
+- Julián Silva.
+- Vladimir Tello.
 
-# Compilación y ejecución
-# Pokémon TCG Pocket - Simulador en Java
+## Arquitectura MVC
 
-Simulador interactivo por consola del juego de cartas Pokémon TCG Pocket desarrollado en Java. El proyecto implementa mecánicas avanzadas de combate por turnos, validación de mazos, gestión de energías elementales y asignación oficial de puntos de premio.
+El proyecto utiliza el patrón Modelo-Vista-Controlador (MVC), que permite separar la lógica del juego de la interacción con el usuario.
 
----
+Sus componentes son:
 
-## Descripción del Juego
+- **Modelo:** contiene las clases relacionadas con los datos y la lógica del juego.
+- **Vista:** permite la interacción con el usuario mediante dos modalidades: consola e interfaz gráfica.
+- **Controlador:** coordina la comunicación entre la vista y el modelo y gestiona las acciones de la partida.
 
-El juego simula una batalla entre dos jugadores utilizando las reglas de Pokémon TCG Pocket:
+La interfaz `VistaJuego` permite que el controlador trabaje con las dos modalidades de visualización.
 
-- **Estructura del turno:**
-  - Adjuntar energía elemental de la zona según el tipo del Pokémon activo (`Agua`, `Fuego`, `Eléctrico`, `Psíquico`, etc.).
-  - Jugar cartas de Entrenador (Soporte / Objeto).
-  - Colocar Pokémon en el Banco o retirar al Pokémon activo.
-  - Atacar al Pokémon rival o pasar turno.
-- **Sistema de Combate:**
-  - Cálculo de daño base y aplicación automática de bono de debilidad (+20 de daño).
-  - Verificación de KO: al derrotar a un Pokémon rival, el jugador atacante recibe 1 punto de premio (o 2 puntos si el Pokémon derrotado es `ex`).
-- **Condición de Victoria:** El primer jugador en alcanzar 3 puntos de premio o dejar al rival sin Pokémon en campo gana la partida.
-
----
-
-## Instrucciones de Ejecución
-
-### Requisitos Previos
-- Java Development Kit (JDK) 17 o superior.
-- Visual Studio Code o cualquier IDE compatible con Java (o la consola de comandos).
-
-### Compilación y Ejecución desde la Consola
-
-1. **Clonar el repositorio:**
-   ```bash
-   git clone https://github.com/andryunivalle/pokemon-tcg-pocket
-   cd pokemon-tcg-pocket
-
-# Trabajo colaborativo
-El equipo utilizará Git y GitHub para gestionar el código fuente, registrar los cambios mediante commits, trabajar con ramas y revisar los Pull Requests antes de integrar las funcionalidades.
+## Digrama De Arquitectura
+![Diagrama de arquitectura MVC](docs/imagenes/diagrama-mvc.png)
