@@ -13,11 +13,23 @@ El programa cuenta con dos modalidades de interacción: una mediante consola y o
 - Git para el control de versiones.
 - GitHub para el alojamiento del repositorio y el trabajo colaborativo.
 
+## Instrucciones de ejecución
+
+1. Abrir el proyecto en Visual Studio Code.
+2. Abrir el archivo App.java.
+3. Ejecutar el programa.
+4. En el menú inicial, seleccionar la modalidad deseada:
+
+   - *Opción 1:* ejecutar el juego por consola.
+   - *Opción 2:* ejecutar el juego con interfaz gráfica.
+
+5. Seguir las instrucciones que muestra el programa para iniciar la partida.
+
 ## Integrantes
 
 - Andry Enriquez Rodriguez.
-- Julián Silva.
-- Vladimir Tello.
+- Julián David Silva Álvarez.
+- Vladimir Tello Rueda.
 
 ## Arquitectura MVC
 
@@ -33,3 +45,11 @@ La interfaz `VistaJuego` permite que el controlador trabaje con las dos modalida
 
 ## Digrama De Arquitectura
 ![Diagrama de arquitectura MVC](docs/imagenes/diagrama-mvc.png)
+
+## Ejecución por consola
+![Captura de la ejecución por consola](docs/imagenes/consola.png)
+![Captura de la ejecución por consola](docs/imagenes/consola_.png)
+![Captura de la ejecución por consola](docs/imagenes/consola__.png)
+
+## Ejecución por interfaz gráfica
+![Captura de la interfaz gráfica](docs/imagenes/grafica.png)
